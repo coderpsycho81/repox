@@ -9,6 +9,8 @@
 ![TypeScript](https://img.shields.io/badge/TypeScript-5.9-3178c6?logo=typescript&logoColor=white)
 ![React](https://img.shields.io/badge/React-19-087ea4?logo=react&logoColor=white)
 
+### [Try the live demo](https://repox-web.vercel.app)
+
 **English** · [Türkçe](README.tr.md)
 
 </div>
@@ -89,6 +91,8 @@ The page adapts to narrow windows, has a light and a dark theme, and can be used
 Export a report as JSON, Markdown or a single HTML file, in either language. Hide names first if the project is private: files, symbols and variables become numbered aliases.
 
 ## Getting started
+
+To look around first, open the [live demo](https://repox-web.vercel.app). It shows a sample project and needs no installation. To analyse your own projects, install REPOX.
 
 REPOX is not on npm yet, so you build it once from source. You need [Node.js](https://nodejs.org) 22.12 or newer and [Git](https://git-scm.com).
 

@@ -9,6 +9,8 @@
 ![TypeScript](https://img.shields.io/badge/TypeScript-5.9-3178c6?logo=typescript&logoColor=white)
 ![React](https://img.shields.io/badge/React-19-087ea4?logo=react&logoColor=white)
 
+### [Canlı demoyu deneyin](https://repox-web.vercel.app)
+
 [English](README.md) · **Türkçe**
 
 </div>
@@ -89,6 +91,8 @@ Sayfa dar pencerelere uyum sağlar, açık ve koyu teması vardır, klavyeyle ku
 Raporu JSON, Markdown veya tek bir HTML dosyası olarak, iki dilden birinde dışa aktarın. Proje özelse önce adları gizleyin; dosya, sembol ve değişken adlarının yerini numaralı adlar alır.
 
 ## Başlarken
+
+Önce göz atmak isterseniz [canlı demoyu](https://repox-web.vercel.app) açın. Örnek bir projeyi gösterir, kurulum istemez. Kendi projelerinizi incelemek için REPOX'u kurun.
 
 REPOX henüz npm'de yayımlanmadı, bu yüzden bir kez kaynaktan derlemeniz gerekir. [Node.js](https://nodejs.org) 22.12 veya üstü ile [Git](https://git-scm.com) kurulu olmalıdır.
 
