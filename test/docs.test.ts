@@ -21,11 +21,19 @@ describe('documentation', () => {
   it.each(pairs)('%s matches %s in structure', (en, tr) => expect(shape(read(tr))).toEqual(shape(read(en))));
 
   it.each([...pairs.flat(), 'CONTRIBUTING.md', 'SECURITY.md'])('%s has working links', (page) => {
-    const targets = [...read(page).matchAll(/\]\((?!https?:)([^)#]+)/g)].map((match) => match[1]!);
+    const targets = [...read(page).matchAll(/(?:\]\(|src=")(?!https?:)([^)#"]+)/g)].map((match) => match[1]!);
     expect(targets.filter((target) => !existsSync(join(root, dirname(page), target)))).toEqual([]);
   });
 
-  it('links the two README files to each other first', () => {
-    for (const page of ['README.md', 'README.tr.md']) expect(read(page).split('\n')[0]).toBe('[English](README.md) | [Türkçe](README.tr.md)');
+  it('links the two README files to each other at the top', () => {
+    const top = (page: string) => read(page).split('\n## ')[0];
+    expect(top('README.md')).toContain('**English** · [Türkçe](README.tr.md)');
+    expect(top('README.tr.md')).toContain('[English](README.md) · **Türkçe**');
+  });
+
+  it.each(['README.md', 'README.tr.md'])('%s has a contents list that matches its headings', (page) => {
+    // GitHub's rule for heading anchors: lower case, no punctuation, dashes for spaces.
+    const anchors = [...read(page).matchAll(/^#+ (.+)$/gm)].map((match) => match[1]!.toLowerCase().replace(/[^\p{L}\p{M}\p{N}\s_-]/gu, '').replace(/\s/g, '-'));
+    expect([...read(page).matchAll(/\]\(#([^)]+)\)/g)].map((match) => match[1]!).filter((anchor) => !anchors.includes(anchor))).toEqual([]);
   });
 });

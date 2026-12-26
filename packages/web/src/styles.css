@@ -81,7 +81,7 @@ select, input[type='search'], .add-project, .add-form input, .dialog-actions but
 .dialog-actions .primary:disabled { opacity: 0.5; cursor: default; }
 
 .metrics { display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: 10px; max-width: 1040px; }
-.metrics button { display: grid; gap: 2px; padding: 12px 14px; border: 1px solid var(--line); border-radius: 6px; min-width: 0; }
+.metrics button { display: grid; align-content: start; gap: 2px; padding: 12px 14px; border: 1px solid var(--line); border-radius: 6px; min-width: 0; }
 .metrics button:hover { background: var(--raised); }
 .metrics button[aria-pressed='true'] { background: var(--wash); border-color: var(--accent); }
 .metric-value { font-family: var(--mono); font-size: 22px; line-height: 1.2; font-variant-numeric: tabular-nums; }

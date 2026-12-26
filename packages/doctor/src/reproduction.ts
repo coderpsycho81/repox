@@ -43,7 +43,7 @@ export function planReproduction(source: FileSource, manifests: Manifest[], lock
   for (const path of source.files.filter((file) => ENV_TEMPLATE.test(basename(file)))) {
     for (const { name, line } of parseEnvNames(source.read(path) ?? '')) documented.set(name, { file: path, line, reason: msg('evidence.envDocumented', { env: name }) });
     const folder = path.slice(0, -basename(path).length).replace(/\/$/, '');
-    add('environment', msg('step.copyEnv'), `cp ${basename(path)} .env`, folder, ['reads', 'writes'], [present(path)]);
+    add('environment', msg('step.copyEnv'), `cp ${basename(path)} .env`, folder, ['writes'], [present(path)]);
   }
   const used = new Map<string, Evidence[]>();
   for (const [path, module] of parsed) {
