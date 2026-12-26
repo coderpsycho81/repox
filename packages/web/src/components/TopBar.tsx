@@ -1,6 +1,7 @@
 import { useState } from 'react';
 import type { Locale, MessageRef } from '@repox/i18n';
 import { api, type ProjectInfo, type Scope } from '../api';
+import { IS_DEMO } from '../demo';
 import { errorRef } from '../hooks';
 import { useI18n } from '../i18n';
 import { AddProject } from './AddProject';
@@ -8,6 +9,11 @@ import { Menu } from './Menu';
 import { RemoveProject } from './RemoveProject';
 
 const FORMATS = [['json', 'JSON'], ['markdown', 'Markdown'], ['html', 'HTML']] as const;
+
+const INSTALL: Record<Locale, string> = {
+  en: 'https://github.com/coderpsycho81/repox#getting-started',
+  tr: 'https://github.com/coderpsycho81/repox/blob/main/README.tr.md#başlarken',
+};
 
 interface Props {
   projects: ProjectInfo[];
@@ -43,8 +49,12 @@ export function TopBar({ projects, scope, onScope, onLocale, theme, onTheme, liv
             {projects.map((project) => <option key={project.id} value={project.id}>{nameOf(project)}</option>)}
           </select>
         </label>
-        <AddProject onAdded={onAdded} />
-        <RemoveProject project={current} name={nameOf(current)} onRemoved={onRemoved} />
+        {IS_DEMO ? <a className="button-link try" href={INSTALL[locale]} target="_blank" rel="noopener noreferrer">{t('demo.install')}</a> : (
+          <>
+            <AddProject onAdded={onAdded} />
+            <RemoveProject project={current} name={nameOf(current)} onRemoved={onRemoved} />
+          </>
+        )}
       </div>}
       {!live && <span className="topbar-error" role="status">{t('ui.disconnected')}</span>}
       {error && <span className="topbar-error" role="alert">{render(error)}</span>}

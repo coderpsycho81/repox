@@ -303,6 +303,8 @@ export const tr: Record<MessageKey, string> = {
 
   'ui.project': 'Proje',
   'ui.addProject': 'Proje ekle',
+  'demo.install': 'Kendi projenizde deneyin',
+  'demo.project': 'Bu demoda küçük bir örnek mağaza projesi var. Kendi projenizi incelemek için bu bağlantıdan REPOX’u kurun.',
   'ui.credit': 'coderpsycho sunar',
   'ui.remove': 'Kaldır',
   'ui.removeQuestion': '{name} kaldırılsın mı?',

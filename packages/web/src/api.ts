@@ -1,5 +1,6 @@
 import type { FingerprintDiff, ImpactResult, Report, RevisionRef } from '@repox/core';
 import { isMessageRef, msg, type Locale, type MessageRef } from '@repox/i18n';
+import { IS_DEMO, recorded } from './demo';
 
 export class ApiError extends Error {
   readonly ref: MessageRef;
@@ -15,7 +16,7 @@ async function request(path: string, query: Query, init?: RequestInit): Promise<
   const search = new URLSearchParams(Object.entries(query).map(([key, value]) => [key, String(value)]));
   let response: Response;
   try {
-    response = await fetch(`/api/v1/${path}?${search}`, init);
+    response = IS_DEMO ? await recorded(path, search) : await fetch(`/api/v1/${path}?${search}`, init);
   } catch (error) {
     if ((error as Error).name === 'AbortError') throw error;
     throw new ApiError(msg('error.offline'));
@@ -68,6 +69,7 @@ export const api = {
 
 /** Calls back when the server has a new report. Reconnects until the returned function is called. */
 export function subscribe(onReport: (project: string) => void, onState: (live: boolean) => void): () => void {
+  if (IS_DEMO) return () => undefined;
   let closed = false;
   let retry: number | undefined;
   let socket: WebSocket;

@@ -203,6 +203,8 @@ main section { margin-top: 32px; max-width: 1040px; }
 .chain li { padding: 3px 0 3px 14px; border-inline-start: 1px solid var(--soft); }
 .chain button { display: flex; max-width: 100%; }
 
+.button-link.try { margin: 0; white-space: nowrap; }
+
 .summary { font-size: 17px; margin: 14px 0 16px; max-width: 60ch; }
 .hint { padding: 10px 12px; background: var(--wash); border-radius: 6px; max-width: 68ch; }
 .more { margin-top: 32px; max-width: 1040px; border-top: 1px solid var(--line); }

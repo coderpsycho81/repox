@@ -304,6 +304,8 @@ export const en = {
 
   'ui.project': 'Project',
   'ui.addProject': 'Add project',
+  'demo.install': 'Use it on your project',
+  'demo.project': 'This demo shows a small sample shop. To look at your own project, install REPOX from this link.',
   'ui.credit': 'Presented by coderpsycho',
   'ui.remove': 'Remove',
   'ui.removeQuestion': 'Remove {name}?',

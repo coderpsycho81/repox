@@ -1,4 +1,5 @@
 import { useEffect, useLayoutEffect, useRef, useState } from 'react';
+import { IS_DEMO } from '../demo';
 import { useI18n } from '../i18n';
 import type { View } from '../navigation';
 
@@ -88,7 +89,7 @@ export function Tour({ onView, onClose }: { onView: (view: View) => void; onClos
       {box ? <div className="tour-light" style={box} /> : <div className="tour-shade" />}
       <div className="tour-card" ref={card} style={place}>
         <h2 id="tour-title">{t(`tour.${step.id}`)}</h2>
-        <p id="tour-text" aria-live="polite">{t(`tour.${step.id}.text`)}</p>
+        <p id="tour-text" aria-live="polite">{t(IS_DEMO && step.id === 'project' ? 'demo.project' : `tour.${step.id}.text`)}</p>
         <div className="tour-actions">
           {index > 0 && <span className="note">{t('tour.progress', { step: index, total: STEPS.length - 1 })}</span>}
           {!last && <button type="button" onClick={() => dialog.current?.close()}>{t('tour.skip')}</button>}

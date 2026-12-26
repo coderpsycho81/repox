@@ -18,6 +18,10 @@ npm test
 - `node packages/cli/dist/main.js analyze . --fail-on high` passes. REPOX checks its own repository.
 - New behaviour has a test. If the golden report changes, run `npx vitest run test/analysis.test.ts -u` and explain the difference in the pull request.
 
+## The online demo
+
+`npm run build:demo` writes a static copy of the web page to `demo-dist`. It has no server: `scripts/build-demo.mjs` records the answers for the sample project in `test/fixtures/storefront`. Vercel runs the same command with the settings in `vercel.json`. If the page starts to ask the server for something new, add it to the recording.
+
 ## Text and translations
 
 User-facing text lives in `packages/i18n/src/en.ts` and `tr.ts`. A key missing from either language fails the build, and a mismatched placeholder fails the tests. If you do not speak the other language, say so in the pull request and someone will help.
