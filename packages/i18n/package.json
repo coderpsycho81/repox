@@ -1,0 +1,21 @@
+{
+  "name": "@repox/i18n",
+  "version": "0.1.0",
+  "description": "Typed English and Turkish message catalogues",
+  "license": "MIT",
+  "type": "module",
+  "exports": {
+    ".": {
+      "types": "./dist/index.d.ts",
+      "default": "./dist/index.js"
+    }
+  },
+  "files": [
+    "dist"
+  ],
+  "engines": {
+    "node": ">=22.12"
+  },
+  "dependencies": {},
+  "sideEffects": false
+}

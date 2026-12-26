@@ -1,0 +1,143 @@
+{
+  "findings": [
+    [
+      "high",
+      "deps/lock-mismatch",
+      [
+        "package.json:15",
+        "package-lock.json:31"
+      ]
+    ],
+    [
+      "high",
+      "deps/undeclared",
+      [
+        "src/shared/money.ts:2",
+        "package.json:"
+      ]
+    ],
+    [
+      "high",
+      "pack/ui-without-db",
+      [
+        "src/ui/OrderList.tsx:2"
+      ]
+    ],
+    [
+      "medium",
+      "arch/cycle",
+      [
+        "src/db/client.ts:2",
+        "src/db/retry.ts:1"
+      ]
+    ],
+    [
+      "medium",
+      "deps/lock-stale",
+      [
+        "package-lock.json:27",
+        "package.json:"
+      ]
+    ],
+    [
+      "medium",
+      "deps/unbounded",
+      [
+        "package.json:13"
+      ]
+    ],
+    [
+      "medium",
+      "imports/unresolved",
+      [
+        "src/ui/OrderList.tsx:3"
+      ]
+    ],
+    [
+      "medium",
+      "repro/env-undocumented",
+      [
+        "scripts/pricing/rates.py:8"
+      ]
+    ],
+    [
+      "medium",
+      "repro/env-undocumented",
+      [
+        "src/db/client.ts:4"
+      ]
+    ],
+    [
+      "low",
+      "repro/lifecycle-script",
+      [
+        "package.json:10"
+      ]
+    ]
+  ],
+  "edges": [
+    "scripts/pricing/report.py:1 -static-> scripts/pricing/rates.py",
+    "scripts/pricing/report.py:5 -static-> scripts/pricing/rates.py",
+    "src/api/orders.ts:2 -static-> src/db/client.ts",
+    "src/api/orders.ts:3 -static-> src/shared/money.ts",
+    "src/api/orders.ts:4 -type-> src/db/types.ts",
+    "src/db/client.ts:2 -static-> src/db/retry.ts",
+    "src/db/retry.ts:1 -static-> src/db/client.ts",
+    "src/index.ts:1 -reexport-> src/api/orders.ts",
+    "src/index.ts:2 -reexport-> src/shared/money.ts",
+    "src/ui/OrderList.tsx:1 -static-> src/api/orders.ts",
+    "src/ui/OrderList.tsx:2 -static-> src/db/client.ts",
+    "test/money.test.ts:1 -static-> src/shared/money.ts"
+  ],
+  "cycles": [
+    [
+      "src/db/client.ts",
+      "src/db/retry.ts"
+    ]
+  ],
+  "environment": [
+    [
+      "DATABASE_URL",
+      true
+    ],
+    [
+      "POOL_SIZE",
+      false
+    ],
+    [
+      "TAX_RATE",
+      false
+    ]
+  ],
+  "steps": [
+    "node --version",
+    "cp .env.example .env",
+    "npm ci",
+    "npm run build",
+    "npm run test"
+  ],
+  "risk": {
+    "scripts/pricing/__init__.py": 16,
+    "scripts/pricing/rates.py": 29,
+    "scripts/pricing/report.py": 16,
+    "src/api/orders.ts": 36,
+    "src/db/client.ts": 82,
+    "src/db/retry.ts": 76,
+    "src/db/types.ts": 29,
+    "src/index.ts": 16,
+    "src/shared/money.ts": 35,
+    "src/ui/OrderList.tsx": 16,
+    "test/money.test.ts": 3
+  },
+  "metrics": {
+    "modules": 11,
+    "edges": 11,
+    "cycles": 1,
+    "modulesInCycles": 2,
+    "maxFanIn": 3,
+    "folderEntropy": 0.8797,
+    "fanInConcentration": 0.595,
+    "churnCoupling": null
+  },
+  "structure": "af1b3c79e2438d02dc72a7cf0779a2d1e29ef20b7414e9ea64d1c7bcb51d22cb"
+}

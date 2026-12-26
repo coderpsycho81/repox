@@ -1,0 +1,29 @@
+{
+  "name": "repox-monorepo",
+  "private": true,
+  "version": "0.1.0",
+  "description": "Offline codebase analysis: dependency graph, change impact, reproduction plan and structural fingerprint.",
+  "license": "MIT",
+  "type": "module",
+  "workspaces": [
+    "packages/*"
+  ],
+  "engines": {
+    "node": ">=22.12"
+  },
+  "scripts": {
+    "build": "npm run build:lib && npm run build:web",
+    "build:lib": "tsc -b",
+    "build:web": "npm run build -w @repox/web",
+    "typecheck": "tsc -b && npm run typecheck -w @repox/web",
+    "test": "tsc -b && vitest run",
+    "repox": "node packages/cli/dist/main.js"
+  },
+  "devDependencies": {
+    "@types/node": "^22.12.0",
+    "typescript": "5.9.3",
+    "vitest": "^5.1.2",
+    "ws": "^8.23.4",
+    "@types/ws": "^8.18.2"
+  }
+}

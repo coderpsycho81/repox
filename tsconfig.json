@@ -1,0 +1,12 @@
+{
+  "files": [],
+  "references": [
+    { "path": "packages/i18n" },
+    { "path": "packages/core" },
+    { "path": "packages/graph" },
+    { "path": "packages/doctor" },
+    { "path": "packages/report" },
+    { "path": "packages/server" },
+    { "path": "packages/cli" }
+  ]
+}

@@ -1,0 +1,4 @@
+{
+  // Comments are allowed here, so a plain JSON parser is not enough.
+  "compilerOptions": { "strict": true, "paths": { "#shared/*": ["./src/shared/*"] } }
+}

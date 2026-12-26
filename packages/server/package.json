@@ -1,0 +1,30 @@
+{
+  "name": "@repox/server",
+  "version": "0.1.0",
+  "description": "Loopback HTTP and WebSocket API",
+  "license": "MIT",
+  "type": "module",
+  "exports": {
+    ".": {
+      "types": "./dist/index.d.ts",
+      "default": "./dist/index.js"
+    }
+  },
+  "files": [
+    "dist"
+  ],
+  "engines": {
+    "node": ">=22.12"
+  },
+  "dependencies": {
+    "@repox/core": "0.1.0",
+    "@repox/doctor": "0.1.0",
+    "@repox/graph": "0.1.0",
+    "@repox/i18n": "0.1.0",
+    "@repox/report": "0.1.0",
+    "ws": "^8.23.4"
+  },
+  "devDependencies": {
+    "@types/ws": "^8.18.2"
+  }
+}

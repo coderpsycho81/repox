@@ -1,0 +1,25 @@
+{
+  "name": "repox",
+  "version": "0.1.0",
+  "description": "Command-line entry point",
+  "license": "MIT",
+  "type": "module",
+  "files": [
+    "dist"
+  ],
+  "engines": {
+    "node": ">=22.12"
+  },
+  "dependencies": {
+    "@repox/core": "0.1.0",
+    "@repox/doctor": "0.1.0",
+    "@repox/graph": "0.1.0",
+    "@repox/i18n": "0.1.0",
+    "@repox/report": "0.1.0",
+    "@repox/server": "0.1.0",
+    "@repox/web": "0.1.0"
+  },
+  "bin": {
+    "repox": "dist/main.js"
+  }
+}

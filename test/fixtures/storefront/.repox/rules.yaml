@@ -1,0 +1,9 @@
+version: 1
+rules:
+  - id: ui-without-db
+    severity: high
+    from: src/ui/**
+    disallow: src/db/**
+    reason:
+      en: The interface reads data through the API layer.
+      tr: Arayüz veriye API katmanı üzerinden erişir.
